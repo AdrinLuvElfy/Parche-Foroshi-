@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست API</title>
+    <style>
+        body { font-family: Tahoma, Arial; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; }
+        .test { margin: 15px 0; padding: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        .info { background: #d1ecf1; border-color: #bee5eb; }
+        pre { background: #f8f9fa; padding: 10px; overflow-x: auto; font-size: 12px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>تست اتصال به API</h1>
+        <div id="results"></div>
+        <button onclick="runTests()">اجرای تست‌ها</button>
+    </div>
+
+    <script>
+        const results = document.getElementById('results');
+
+        function addResult(title, message, type = 'info', data = null) {
+            const div = document.createElement('div');
+            div.className = `test ${type}`;
+            div.innerHTML = `<strong>${title}</strong><br>${message}`;
+            if (data) {
+                const pre = document.createElement('pre');
+                pre.textContent = JSON.stringify(data, null, 2);
+                div.appendChild(pre);
+            }
+            results.appendChild(div);
+        }
+
+        async function runTests() {
+            results.innerHTML = '';
+            
+            // تست 1: بررسی window.location
+            addResult('1. آدرس فعلی', 
+                `Protocol: ${window.location.protocol}<br>Host: ${window.location.hostname}<br>Port: ${window.location.port}`,
+                'info'
+            );
+
+            // تست 2: تشخیص API URL
+            const isProduction = window.location.hostname !== 'localhost';
+            const API_BASE_URL = isProduction ? '/api' : 'http://localhost:4000/api';
+            addResult('2. API Base URL', 
+                `تشخیص محیط: ${isProduction ? 'Production' : 'Development'}<br>API URL: ${API_BASE_URL}`,
+                'info'
+            );
+
+            // تست 3: Health Check
+            try {
+                const healthResponse = await fetch(`${API_BASE_URL}/health`);
+                const healthData = await healthResponse.json();
+                addResult('3. Health Check', 
+                    `وضعیت: ${healthResponse.status}<br>نوع دیتابیس: ${healthData.database}`,
+                    healthResponse.ok ? 'success' : 'error',
+                    healthData
+                );
+            } catch (err) {
+                addResult('3. Health Check', 
+                    `خطا در اتصال: ${err.message}`,
+                    'error'
+                );
+            }
+
+            // تست 4: لیست محصولات
+            try {
+                const productsResponse = await fetch(`${API_BASE_URL}/products?limit=5`);
+                const productsData = await productsResponse.json();
+                addResult('4. لیست محصولات', 
+                    `وضعیت: ${productsResponse.status}<br>تعداد: ${productsData.data?.length || 0}`,
+                    productsResponse.ok ? 'success' : 'error',
+                    productsData
+                );
+            } catch (err) {
+                addResult('4. لیست محصولات', 
+                    `خطا: ${err.message}`,
+                    'error'
+                );
+            }
+
+            // تست 5: تست POST با FormData (بدون تصویر)
+            try {
+                const formData = new FormData();
+                formData.append('name', 'تست محصول');
+                formData.append('description', 'این یک تست است');
+                formData.append('shortDescription', 'تست');
+                formData.append('price', '10000');
+                formData.append('category', 'ساده جات');
+                formData.append('subcategory', 'کرپ');
+                formData.append('material', 'نامشخص');
+                formData.append('width', '150');
+                formData.append('weight', '200');
+                formData.append('colors', 'آبی, قرمز');
+                formData.append('inStock', 'true');
+                formData.append('featured', 'false');
+
+                const createResponse = await fetch(`${API_BASE_URL}/products`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const contentType = createResponse.headers.get('content-type');
+                let createData;
+                if (contentType && contentType.includes('application/json')) {
+                    createData = await createResponse.json();
+                } else {
+                    const text = await createResponse.text();
+                    createData = { error: 'Non-JSON response', text: text.slice(0, 500) };
+                }
+
+                addResult('5. ایجاد محصول (بدون تصویر)', 
+                    `وضعیت: ${createResponse.status}<br>نوع پاسخ: ${contentType}`,
+                    createResponse.ok ? 'success' : 'error',
+                    createData
+                );
+            } catch (err) {
+                addResult('5. ایجاد محصول', 
+                    `خطا: ${err.message}`,
+                    'error'
+                );
+            }
+        }
+
+        // اجرای خودکار تست‌ها
+        window.addEventListener('load', () => {
+            setTimeout(runTests, 500);
+        });
+    </script>
+</body>
+</html>
+

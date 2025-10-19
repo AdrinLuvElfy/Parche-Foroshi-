@@ -1,0 +1,418 @@
+:root {
+  --linear-ease: linear(
+    0,
+    0.068,
+    0.19 2.7%,
+    0.804 8.1%,
+    1.037,
+    1.199 13.2%,
+    1.245,
+    1.27 15.8%,
+    1.274,
+    1.272 17.4%,
+    1.249 19.1%,
+    0.996 28%,
+    0.949,
+    0.928 33.3%,
+    0.926,
+    0.933 36.8%,
+    1.001 45.6%,
+    1.013,
+    1.019 50.8%,
+    1.018 54.4%,
+    1 63.1%,
+    0.995 68%,
+    1.001 85%,
+    1
+  );
+  --color-1: rgb(180, 138, 61);
+  --color-2: rgb(200, 158, 81);
+  --color-3: rgb(160, 118, 41);
+  --color-4: rgb(140, 98, 21);
+}
+
+.gooey-nav-container {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1rem 0;
+  border-radius: 0 0 20px 20px;
+  border: 1px solid rgba(180, 138, 61, 0.3);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(180, 138, 61, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.gooey-nav-container nav {
+  display: flex;
+  position: relative;
+  transform: translate3d(0, 0, 0.01px);
+  justify-content: center;
+}
+
+.gooey-nav-container nav ul {
+  display: flex;
+  gap: 2em;
+  list-style: none;
+  padding: 0 1em;
+  margin: 0;
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.gooey-nav-container nav ul li {
+  border-radius: 100vw;
+  position: relative;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    backdrop-filter 0.3s ease;
+  box-shadow: 0 0 0.5px 1.5px transparent;
+  color: #333333;
+  background: rgba(180, 138, 61, 0.1);
+  border: 1px solid rgba(180, 138, 61, 0.2);
+  animation: fadeInUp 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.gooey-nav-container nav ul li:nth-child(1) { animation-delay: 0.1s; }
+.gooey-nav-container nav ul li:nth-child(2) { animation-delay: 0.2s; }
+.gooey-nav-container nav ul li:nth-child(3) { animation-delay: 0.3s; }
+.gooey-nav-container nav ul li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+  from {
+    transform: translate3d(0, 20px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.gooey-nav-container nav ul li a {
+  display: inline-block;
+  padding: 0.6em 1em;
+  text-decoration: none;
+  color: #333333;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-shadow: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gooey-nav-container nav ul li:hover {
+  background: rgba(180, 138, 61, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(180, 138, 61, 0.2);
+}
+
+.gooey-nav-container nav ul li:focus-within:has(:focus-visible) {
+  box-shadow: 0 0 0.5px 1.5px white;
+}
+
+.gooey-nav-container nav ul li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100vw;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s ease;
+  z-index: -1;
+}
+
+.gooey-nav-container nav ul li.active {
+  color: #333333;
+  text-shadow: none;
+  background: rgba(180, 138, 61, 0.2);
+  transform: translateY(-1px);
+}
+
+.gooey-nav-container nav ul li.active::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gooey-nav-container .effect {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 1;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.gooey-nav-container .effect.text {
+  color: white;
+  transition: color 0.3s ease;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.gooey-nav-container .effect.text.active {
+  color: black;
+}
+
+.gooey-nav-container .effect.filter {
+  filter: blur(7px) contrast(100) blur(0);
+  mix-blend-mode: lighten;
+}
+
+.gooey-nav-container .effect.filter::before {
+  content: '';
+  position: absolute;
+  inset: -75px;
+  z-index: -2;
+  background: transparent;
+}
+
+.gooey-nav-container .effect.filter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(180, 138, 61, 0.3);
+  transform: scale(0);
+  opacity: 0;
+  z-index: -1;
+  border-radius: 100vw;
+}
+
+.gooey-nav-container .effect.active::after {
+  animation: pill 0.3s ease both;
+}
+
+@keyframes pill {
+  to {
+    transform: scale3d(1, 1, 1);
+    opacity: 1;
+  }
+}
+
+.particle,
+.point {
+  display: block;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  transform-origin: center;
+}
+
+.particle {
+  --time: 5s;
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
+  animation: particle calc(var(--time)) ease 1 -350ms;
+}
+
+.point {
+  background: var(--color);
+  opacity: 1;
+  animation: point calc(var(--time)) ease 1 -350ms;
+}
+
+@keyframes particle {
+  0% {
+    transform: rotate(0deg) translate3d(calc(var(--start-x)), calc(var(--start-y)), 0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+
+  70% {
+    transform: rotate(calc(var(--rotate) * 0.5)) translate3d(calc(var(--end-x) * 1.1), calc(var(--end-y) * 1.1), 0);
+    opacity: 1;
+    animation-timing-function: ease;
+  }
+
+  85% {
+    transform: rotate(calc(var(--rotate) * 0.66)) translate3d(calc(var(--end-x)), calc(var(--end-y)), 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(calc(var(--rotate) * 1.1)) translate3d(calc(var(--end-x) * 0.5), calc(var(--end-y) * 0.5), 0);
+    opacity: 1;
+  }
+}
+
+@keyframes point {
+  0% {
+    transform: scale3d(0, 0, 1);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+
+  25% {
+    transform: scale3d(calc(var(--scale) * 0.25), calc(var(--scale) * 0.25), 1);
+  }
+
+  38% {
+    opacity: 1;
+  }
+
+  65% {
+    transform: scale3d(var(--scale), var(--scale), 1);
+    opacity: 1;
+    animation-timing-function: ease;
+  }
+
+  85% {
+    transform: scale3d(var(--scale), var(--scale), 1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale3d(0, 0, 1);
+    opacity: 0;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .gooey-nav-container nav ul {
+    gap: 1.5em;
+    padding: 0 1em;
+  }
+  
+  .gooey-nav-container nav ul li a {
+    padding: 0.6em 1em;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .gooey-nav-container {
+    padding: 0.75rem 0;
+  }
+  
+  .gooey-nav-container nav ul {
+    gap: 1em;
+    padding: 0 0.5em;
+  }
+  
+  .gooey-nav-container nav ul li a {
+    padding: 0.5em 0.8em;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .gooey-nav-container {
+    padding: 0.5rem 0;
+  }
+  
+  .gooey-nav-container nav ul {
+    gap: 0.75em;
+    padding: 0 0.25em;
+  }
+  
+  .gooey-nav-container nav ul li a {
+    padding: 0.4em 0.6em;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gooey-nav-container {
+    padding: 0.5rem 0;
+  }
+  
+  .gooey-nav-container nav ul {
+    gap: 0.3em;
+    padding: 0 0.5em;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .gooey-nav-container nav ul::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .gooey-nav-container nav ul li {
+    flex: 0 0 auto;
+    min-width: fit-content;
+    text-align: center;
+  }
+  
+  .gooey-nav-container nav ul li a {
+    padding: 0.5em 0.8em;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    display: block;
+    min-width: 60px;
+  }
+}
+
+@media (max-width: 360px) {
+  .gooey-nav-container nav ul {
+    gap: 0.25em;
+    padding: 0 0.125em;
+  }
+  
+  .gooey-nav-container nav ul li a {
+    padding: 0.3em 0.4em;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile touch improvements */
+@media (max-width: 768px) {
+  .gooey-nav-container nav ul li {
+    touch-action: manipulation;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .gooey-nav-container nav ul li a {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    position: relative;
+    z-index: 11;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .gooey-nav-container nav ul li:active {
+    transform: scale(0.98);
+  }
+  
+  .gooey-nav-container nav ul li:hover {
+    background: rgba(180, 138, 61, 0.15);
+  }
+}

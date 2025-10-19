@@ -1,0 +1,212 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Vazirmatn', sans-serif;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: linear-gradient(135deg, rgba(180, 138, 61, 0.1) 0%, rgba(160, 118, 41, 0.1) 50%, rgba(140, 98, 21, 0.1) 100%);
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+body {
+  direction: rtl;
+  background: linear-gradient(135deg, rgba(180, 138, 61, 0.1) 0%, rgba(160, 118, 41, 0.1) 50%, rgba(140, 98, 21, 0.1) 100%);
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .btn-primary {
+    @apply text-white px-6 py-3 rounded-lg transition-colors duration-200 font-medium;
+    background-color: rgb(180, 138, 61);
+  }
+  
+  .btn-primary:hover {
+    background-color: rgb(160, 118, 41);
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-lg transition-colors duration-200 font-medium;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  .glass-card {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200;
+  }
+}
+
+/* انیمیشن‌های بهینه‌شده */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes blurText {
+  0% {
+    filter: blur(5px);
+    opacity: 0;
+    transform: scale3d(0.9, 0.9, 1);
+  }
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes wordBlurIn {
+  0% {
+    filter: blur(8px);
+    opacity: 0;
+    transform: translate3d(0, 15px, 0) scale3d(0.9, 0.9, 1);
+  }
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-blur-text {
+  animation: blurText 0.8s ease-out forwards;
+  filter: blur(5px);
+  opacity: 0;
+  transform: scale3d(0.9, 0.9, 1);
+  will-change: transform, opacity, filter;
+}
+
+.shiny-text {
+  color: #000000;
+  text-shadow: 
+    0 0 8px rgba(0, 0, 0, 0.6),
+    0 0 16px rgba(0, 0, 0, 0.4),
+    2px 2px 4px rgba(255, 255, 255, 0.8);
+  display: inline-block;
+  will-change: text-shadow;
+}
+
+.animate-word-blur {
+  animation: wordBlurIn 1s ease-out forwards;
+  filter: blur(8px);
+  opacity: 0;
+  transform: translate3d(0, 15px, 0) scale3d(0.9, 0.9, 1);
+  will-change: transform, opacity, filter;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+.text-element {
+  display: inline-block;
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  /* Improve touch targets */
+  button, a, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Better spacing for mobile */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Improve text readability */
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  /* Better form inputs */
+  input, select, textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  /* Even more compact spacing */
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  /* Smaller text for very small screens */
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.125rem; }
+}

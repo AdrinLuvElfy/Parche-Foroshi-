@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://parch-lohrasab.ir/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1
+
+# Disallow admin areas
+Disallow: /admin/
+Disallow: /admin/login
+
+# Allow important pages
+Allow: /
+Allow: /shop
+Allow: /about
+Allow: /contact
+Allow: /article/
+Allow: /product/

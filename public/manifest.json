@@ -1,0 +1,35 @@
+{
+  "name": "فروشگاه پارچه دی تو دی",
+  "short_name": "پارچه دی تو دی",
+  "description": "مجموعه‌ای بی‌نظیر از بهترین پارچه‌های دنیا",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#B48A3D",
+  "theme_color": "#B48A3D",
+  "orientation": "portrait-primary",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/img/Logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "fashion", "textiles"],
+  "screenshots": [
+    {
+      "src": "/img/home.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide"
+    }
+  ]
+}
